@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="./assets/icons/burger_logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="./styles/standard.css">
+    <link rel="stylesheet" href="./styles/fonts.css">
+    <link rel="stylesheet" href="./styles/basket.css">
+    <link rel="stylesheet" href="./styles/assets.css">
+    <link rel="stylesheet" href="./styles/responsive.css">
+    <script src="./scripts/templates.js"></script>
+    <script src="./scripts/db.js"></script>
+    <script src="./script.js"></script>
+
+    <title>BestellApp</title>
+
+</head>
+
+<body onload="renderAllDishes()">
+    <header>
+        <nav>
+            <div class="contentHeader">
+                <img src="assets/icons/Logo_02.svg" alt="Logo.svg">
+                <img src="assets/icons/menu.svg" alt="menu.svg">
+            </div>
+        </nav>
+        <img class="headerIconBurger" src="assets/icons/Burger_Header.png" alt="Icon_Burger_img">
+    </header>
+    <main>
+        <section class="mainTitle">
+            <div class="title">
+                <h1><span>Burger</span>House</h1>
+                <img src="./assets/img/Star.png" alt="Star.png">
+            </div>
+            <span class="subtitle">
+                The best of Burgers, Pizza, and Greens, all in one great place
+            </span>
+        </section>
+        <section class="menuDishes">
+            <span class="menuDishesTitle">Choose your Category:</span>
+            <div class="contentMenuDishes">
+                <a href="#Burger">Burger</a>
+                <a href="#Pizza">Pizza</a>
+                <a href="#Salad">Salad</a>
+            </div>
+        </section>
+        <div class="contentMain">
+            <div class="contentDishes">
+                <section class="mainDishes">
+                    <div class="header_dishes">
+                        <div class="contentDishesHeader">
+                            <img src="./assets/icons/Burger_Section.png" alt="Burger.png" id="Burger">
+                            <h2>Burger</h2>
+                        </div>
+                    </div>
+                    <section class="orderDishes" id="burgerDishes">
+
+                    </section>
+                </section>
+                <section class="mainDishes">
+                    <div class="header_dishes">
+                        <div class="contentDishesHeader">
+                            <img src="./assets/icons/Pizza_Section.png" alt="Pizza.png" id="Pizza">
+                            <h2>Pizza</h2>
+                        </div>
+                    </div>
+
+                    <section class="orderDishes" id="pizzaDishes">
+
+                    </section>
+                </section>
+                <section class="mainDishes">
+                    <div class="header_dishes">
+                        <div class="contentDishesHeader">
+                            <img src="./assets/icons/Salad_Section.png" alt="Salad.png" id="Salad">
+                            <h2>Salad</h2>
+                        </div>
+                    </div>
+
+                    <section class="orderDishes" id="saladDishes">
+
+                    </section>
+                </section>
+            </div>
+
+            <section class="sidebar invisible" id="sidebarId">
+                <h2>Your Basket</h2>
+                <div class="basketSize" id="basket">
+
+                </div>
+                <div id="basketEmpty">
+                    <p>Nothing here yet. <br> Go ahead and choose something delicious!</p>
+                    <img class="shoppingCartImg" src="./assets/icons/shopping_cart.svg" alt="Warenkorb.svg">
+                </div>
+                <div id="basketFilled">
+                    <div class="basketText">
+                        <h3>Subtotal</h3>
+                        <h3 id="subtotal"></h3>
+                    </div>
+                    <div class="basketText">
+                        <h3>Delivery fee</h3>
+                        <h3 id="deliveryFee"></h3>
+                    </div>
+                    <div class="h_line"></div>
+                    <div class="basketText">
+                        <h3>Total</h3>
+                        <h3 id="total"></h3>
+                    </div>
+                    <button class="btnBasket" id="buyNow" onclick="openDialog()"></button>
+                </div>
+            </section>
+        </div>
+        <section class="basketResponsive"><button class="btnBasketResponisve"
+                onclick="document.getElementById('sidebarId').classList.toggle('invisible')">Basket<span
+                    id="all-items"></span></button>
+
+        </section>
+    </main>
+
+    <dialog id="dialogOrderConfirmed" onclick="closeDialog()">
+        <div class="dialogContent">
+            <button onclick="closeDialog()" class="closeButtonDialog">
+                &times;
+            </button>
+            <img src="./assets/img/FootTruck.png" alt="FootTruck.png">
+            <h1>Order confirmed</h1>
+            <h2>Your food is on the way</h2>
+        </div>
+    </dialog>
+
+    <footer>
+        <div class="contentFooter">
+            <span>
+                &copy; 2025 BurgerHouse
+            </span>
+            <span>
+                Impressum
+            </span>
+            <span>
+                Datenschutz
+            </span>
+        </div>
+    </footer>
+</body>
+<script src="./scripts/dialog.js"></script>
+
+</html>
